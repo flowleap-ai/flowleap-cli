@@ -125,7 +125,7 @@ enum OpsCommand {
     /// `total` counts the whole query (capped at 10000); one row per EP
     /// application.
     RegisterSearch {
-        /// Register CQL query (e.g., re=Kreuels; quote a multi-word value)
+        /// Register CQL query (e.g., re=Krüger; quote a multi-word value)
         #[arg(long)]
         cql: String,
 
@@ -448,8 +448,8 @@ mod tests {
     #[test]
     fn register_search_input_sends_register_cql_and_the_range_form_ops_search_uses() {
         assert_eq!(
-            register_search_input("re=Kreuels", 1, 3),
-            json!({ "query": "re=Kreuels", "range": "1-3" })
+            register_search_input("re=Krüger", 1, 3),
+            json!({ "query": "re=Krüger", "range": "1-3" })
         );
     }
 
@@ -459,15 +459,15 @@ mod tests {
             "applicationNumber": "EP25183540",
             "docId": null,
             "representatives": [
-                { "name": "Kreuels, Justus", "country": "DE", "address": ["Düsseldorf"] },
-                { "name": "Pannen, Kai", "country": "DE" }
+                { "name": "Krüger, Martin", "country": "DE", "address": ["Musterstadt"] },
+                { "name": "Weber, Jonas", "country": "DE" }
             ],
             "status": "Examination is in progress"
         });
         let row = register_row(&doc);
         assert_eq!(
             (row["representativeNames"].clone(), row["docId"].clone()),
-            (json!(["Kreuels, Justus", "Pannen, Kai"]), json!(null))
+            (json!(["Krüger, Martin", "Weber, Jonas"]), json!(null))
         );
     }
 

@@ -36,7 +36,7 @@ Before the run, the live `patstat_query` description ended with the rule sentenc
 MCP config, `acceptance/mcp.json`:
 
 ```json
-{"mcpServers":{"flowleap":{"command":"/Users/abdullahatrash/flowleap/wt-98c/target/release/flowleap","args":["mcp"]}}}
+{"mcpServers":{"flowleap":{"command":"~/flowleap/wt-98c/target/release/flowleap","args":["mcp"]}}}
 ```
 
 The command line is the same as in run 2. Only the paths changed, to the `wt-98c` worktree and the `acceptance/runs-3/` output directory. The script is `acceptance/run.sh`.
