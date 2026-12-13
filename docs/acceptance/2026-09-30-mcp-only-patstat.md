@@ -27,7 +27,7 @@ Issue: #98. This is the phase 1 verdict. A fresh Claude Code session whose only 
 MCP config, `acceptance/mcp.json`:
 
 ```json
-{"mcpServers":{"flowleap":{"command":"/Users/abdullahatrash/flowleap/wt-98/target/release/flowleap","args":["mcp"]}}}
+{"mcpServers":{"flowleap":{"command":"~/flowleap/wt-98/target/release/flowleap","args":["mcp"]}}}
 ```
 
 Command line for each question, from the empty directory `/tmp/fl-accept` (no CLAUDE.md, no `.claude/`). The script is `acceptance/run.sh`.
@@ -35,12 +35,12 @@ Command line for each question, from the empty directory `/tmp/fl-accept` (no CL
 ```bash
 cd /tmp/fl-accept
 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude -p "<question>" \
-  --mcp-config /Users/abdullahatrash/flowleap/wt-98/acceptance/mcp.json --strict-mcp-config \
+  --mcp-config ~/flowleap/wt-98/acceptance/mcp.json --strict-mcp-config \
   --disable-slash-commands --tools "ListMcpResourcesTool,ReadMcpResourceTool" \
   --allowedTools "mcp__flowleap__*" "ListMcpResourcesTool" "ReadMcpResourceTool" \
   --permission-mode dontAsk --output-format stream-json --verbose --max-turns 25 \
-  --no-session-persistence > /Users/abdullahatrash/flowleap/wt-98/acceptance/runs/q<N>.json \
-  2> /Users/abdullahatrash/flowleap/wt-98/acceptance/runs/q<N>.err
+  --no-session-persistence > ~/flowleap/wt-98/acceptance/runs/q<N>.json \
+  2> ~/flowleap/wt-98/acceptance/runs/q<N>.err
 ```
 
 Isolation, as the session `init` event reports it:

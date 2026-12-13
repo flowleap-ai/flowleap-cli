@@ -150,14 +150,14 @@ fn ops_register_search_searches_the_ep_register() {
             "ops",
             "register-search",
             "--cql",
-            "re=Kreuels",
+            "re=Krüger",
             "--start",
             "2",
             "--end",
             "4",
         ],
         "search_register",
-        &[("query", json!("re=Kreuels")), ("range", json!("2-4"))],
+        &[("query", json!("re=Krüger")), ("range", json!("2-4"))],
     );
 }
 

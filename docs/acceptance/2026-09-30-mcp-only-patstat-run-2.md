@@ -39,7 +39,7 @@ Not fixed: backend #477 (CPC title search quality) and backend #483 (main-group 
 MCP config, `acceptance/mcp.json`:
 
 ```json
-{"mcpServers":{"flowleap":{"command":"/Users/abdullahatrash/flowleap/wt-98b/target/release/flowleap","args":["mcp"]}}}
+{"mcpServers":{"flowleap":{"command":"~/flowleap/wt-98b/target/release/flowleap","args":["mcp"]}}}
 ```
 
 The command line is the same as in run 1. Only the paths changed, to the `wt-98b` worktree and the `acceptance/runs-2/` output directory. The script is `acceptance/run.sh`.
@@ -47,12 +47,12 @@ The command line is the same as in run 1. Only the paths changed, to the `wt-98b
 ```bash
 cd /tmp/fl-accept
 CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude -p "<question>" \
-  --mcp-config /Users/abdullahatrash/flowleap/wt-98b/acceptance/mcp.json --strict-mcp-config \
+  --mcp-config ~/flowleap/wt-98b/acceptance/mcp.json --strict-mcp-config \
   --disable-slash-commands --tools "ListMcpResourcesTool,ReadMcpResourceTool" \
   --allowedTools "mcp__flowleap__*" "ListMcpResourcesTool" "ReadMcpResourceTool" \
   --permission-mode dontAsk --output-format stream-json --verbose --max-turns 25 \
-  --no-session-persistence > /Users/abdullahatrash/flowleap/wt-98b/acceptance/runs-2/q<N>.json \
-  2> /Users/abdullahatrash/flowleap/wt-98b/acceptance/runs-2/q<N>.err
+  --no-session-persistence > ~/flowleap/wt-98b/acceptance/runs-2/q<N>.json \
+  2> ~/flowleap/wt-98b/acceptance/runs-2/q<N>.err
 ```
 
 Isolation is the same as in run 1. The `init` event of each session shows 52 tools (the 50 `mcp__flowleap__*` tools and the two MCP resource readers), `skills: []` and one connected MCP server. No session used the resource readers. Each question ran once, in a fresh session. No run crashed, and each `q<N>.err` is empty.

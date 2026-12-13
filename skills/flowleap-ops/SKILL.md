@@ -285,7 +285,7 @@ flowleap --json ops legal EP1234567 --limit 50 --offset 50
 flowleap ops search --cql "ti=battery" --start 1 --end 50
 
 # How many EP applications a representative handles (JSON: total + one row per application)
-flowleap --json ops register-search --cql 're=Kreuels' --end 3
+flowleap --json ops register-search --cql 're=Krüger' --end 3
 
 # Oppositions one party filed, published since 2020
 flowleap ops register-search --cql 'op=Siemens and pd>=20200101' --end 50
